@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunktemp_docs||=[]).push([[2237],{2237(e,t,s){s.r(t),s.d(t,{default:()=>u});s(6540);var n=s(1312),d=s(5500),i=s(9139),o=s(3363),r=s(4848);function u(){const e=(0,n.T)({id:"theme.NotFound.title",message:"Page Not Found"});return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsx)(d.be,{title:e}),(0,r.jsx)(i.A,{children:(0,r.jsx)(o.A,{})})]})}}}]);
