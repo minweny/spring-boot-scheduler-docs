@@ -36,7 +36,7 @@ graph TD
     TaskService -->|CRUD Operations| Repo[(H2 Database via JPA)]
     
     subgraph Background Processing
-        Scanner[TaskSchedulerScanner] -->|@Scheduled fixedRate=5000| Repo
+        Scanner[TaskSchedulerScanner] -->|"@Scheduled fixedRate=5000"| Repo
         Scanner -->|Creates Audit Trail| LogRepo[TaskExecutionLogRepository]
         LogRepo --> Repo
     end
@@ -127,7 +127,7 @@ The background scanner service (`TaskSchedulerScanner`) runs automatically on a 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Timer as @Scheduled Timer (Every 5s)
+    participant Timer as "@Scheduled Timer (Every 5s)"
     participant Scanner as TaskSchedulerScanner
     participant DB as H2 Database (JPA)
     participant Log as TaskExecutionLogRepository
