@@ -1,6 +1,7 @@
 ---
 sidebar_position: 2
 title: "Chapter 2: System Architecture & Visual Design"
+slug: /02-system-architecture-and-visual-design
 ---
 
 # Chapter 2: System Architecture & Visual Design

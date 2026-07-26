@@ -1,6 +1,7 @@
 ---
 sidebar_position: 6
 title: "Chapter 6: Building the Business Logic Layer (TaskService)"
+slug: /06-building-the-business-logic-layer
 ---
 
 # Chapter 6: Building the Business Logic Layer (`TaskService`)

@@ -1,6 +1,7 @@
 ---
 sidebar_position: 9
 title: "Chapter 9: API Documentation with OpenAPI & Swagger UI"
+slug: /09-api-documentation-with-openapi-and-swagger-ui
 ---
 
 # Chapter 9: API Documentation with OpenAPI & Swagger UI

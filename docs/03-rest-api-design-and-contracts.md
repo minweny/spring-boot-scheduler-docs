@@ -1,6 +1,7 @@
 ---
 sidebar_position: 3
 title: "Chapter 3: REST API Design & Contracts"
+slug: /03-rest-api-design-and-contracts
 ---
 
 # Chapter 3: REST API Design & Contracts

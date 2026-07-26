@@ -1,6 +1,7 @@
 ---
 sidebar_position: 12
 title: "Chapter 12: Application Metrics & Observability"
+slug: /12-application-metrics-and-observability
 ---
 
 # Chapter 12: Application Metrics & Observability

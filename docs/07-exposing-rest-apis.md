@@ -1,6 +1,7 @@
 ---
 sidebar_position: 7
 title: "Chapter 7: Exposing REST APIs (TaskController)"
+slug: /07-exposing-rest-apis
 ---
 
 # Chapter 7: Exposing REST APIs (`TaskController`)

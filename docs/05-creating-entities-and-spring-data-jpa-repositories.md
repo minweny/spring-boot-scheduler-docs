@@ -1,6 +1,7 @@
 ---
 sidebar_position: 5
 title: "Chapter 5: Creating Entities & Spring Data JPA Repositories"
+slug: /05-creating-entities-and-spring-data-jpa-repositories
 ---
 
 # Chapter 5: Creating Entities & Spring Data JPA Repositories

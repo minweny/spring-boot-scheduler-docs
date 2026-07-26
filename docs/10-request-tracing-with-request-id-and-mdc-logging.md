@@ -1,6 +1,7 @@
 ---
 sidebar_position: 10
 title: "Chapter 10: Request Tracing with Request ID & MDC Logging"
+slug: /10-request-tracing-with-request-id-and-mdc-logging
 ---
 
 # Chapter 10: Request Tracing with Request ID & MDC Logging

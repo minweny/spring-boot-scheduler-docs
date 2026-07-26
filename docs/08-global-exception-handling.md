@@ -1,6 +1,7 @@
 ---
 sidebar_position: 8
 title: "Chapter 8: Global Exception Handling (@RestControllerAdvice)"
+slug: /08-global-exception-handling
 ---
 
 # Chapter 8: Global Exception Handling (`@RestControllerAdvice`)

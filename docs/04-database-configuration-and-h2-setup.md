@@ -1,6 +1,7 @@
 ---
 sidebar_position: 4
 title: "Chapter 4: Database Configuration & H2 Setup"
+slug: /04-database-configuration-and-h2-setup
 ---
 
 # Chapter 4: Database Configuration & H2 Setup

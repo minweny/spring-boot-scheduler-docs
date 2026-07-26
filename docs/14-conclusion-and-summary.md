@@ -1,6 +1,7 @@
 ---
 sidebar_position: 14
 title: "Chapter 14: Conclusion & Summary"
+slug: /14-conclusion-and-summary
 ---
 
 # Chapter 14: Conclusion & Summary

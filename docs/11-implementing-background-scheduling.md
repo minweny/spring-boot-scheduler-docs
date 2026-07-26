@@ -1,6 +1,7 @@
 ---
 sidebar_position: 11
 title: "Chapter 11: Implementing Background Scheduling (@Scheduled)"
+slug: /11-implementing-background-scheduling
 ---
 
 # Chapter 11: Implementing Background Scheduling (`@Scheduled`)

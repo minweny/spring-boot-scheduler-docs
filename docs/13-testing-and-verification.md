@@ -1,6 +1,7 @@
 ---
 sidebar_position: 13
 title: "Chapter 13: Testing & Verification"
+slug: /13-testing-and-verification
 ---
 
 # Chapter 13: Testing & Verification
