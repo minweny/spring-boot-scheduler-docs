@@ -1,10 +1,7 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Global Custom CSS & UI Enhancements for Spring Boot Task Scheduler Tutorial
  */
 
-/* You can override the default Infima variables here. */
 :root {
   --ifm-color-primary: #2e8555;
   --ifm-color-primary-dark: #29784c;
@@ -13,11 +10,17 @@
   --ifm-color-primary-light: #33925d;
   --ifm-color-primary-lighter: #359962;
   --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-code-font-size: 92%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
+
+  /* Layout width & spacing variables */
+  --doc-sidebar-width: 300px;
+  --ifm-h1-font-size: 2.2rem;
+  --ifm-h2-font-size: 1.6rem;
+  --ifm-h3-font-size: 1.25rem;
+  --ifm-line-height-base: 1.65;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
   --ifm-color-primary: #25c2a0;
   --ifm-color-primary-dark: #21af90;
@@ -29,7 +32,123 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
-/* Center alignment for footer columns so visual spacing is perfectly symmetrical */
+/* ==========================================================================
+   Left Sidebar Polish
+   ========================================================================== */
+
+/* Category header styling */
+.theme-doc-sidebar-item-category > .menu__list-item-collapsible {
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  color: var(--ifm-color-emphasis-800);
+  margin-top: 0.5rem;
+}
+
+.theme-doc-sidebar-item-category > .menu__list-item-collapsible:hover {
+  background-color: var(--ifm-color-emphasis-100);
+  border-radius: 6px;
+}
+
+/* Sidebar links */
+.menu__link {
+  font-size: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  transition: all 0.15s ease-in-out;
+  line-height: 1.4;
+}
+
+/* Active sidebar link highlight */
+.menu__link--active {
+  font-weight: 600;
+  color: var(--ifm-color-primary-darker);
+  background-color: var(--ifm-color-primary-lightest);
+  border-left: 3px solid var(--ifm-color-primary);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+[data-theme='dark'] .menu__link--active {
+  color: var(--ifm-color-primary-lightest);
+  background-color: rgba(37, 194, 160, 0.15);
+  border-left: 3px solid var(--ifm-color-primary);
+}
+
+/* ==========================================================================
+   Main Reading Article & Typography
+   ========================================================================== */
+
+/* Optimal reading column width */
+.theme-doc-markdown {
+  max-width: 860px;
+}
+
+/* Section Heading Spacing */
+.theme-doc-markdown h2 {
+  margin-top: 2.2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--ifm-color-divider);
+  font-weight: 700;
+}
+
+.theme-doc-markdown h3 {
+  margin-top: 1.6rem;
+  font-weight: 600;
+}
+
+/* Code Blocks & Inline Code */
+.theme-doc-markdown code {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+
+[data-theme='dark'] .theme-doc-markdown code {
+  border-color: var(--ifm-color-emphasis-300);
+}
+
+/* Tables styling */
+.theme-doc-markdown table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.theme-doc-markdown th {
+  background-color: var(--ifm-color-emphasis-100);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+}
+
+.theme-doc-markdown td {
+  padding: 0.6rem 0.9rem;
+  border-top: 1px solid var(--ifm-color-divider);
+}
+
+.theme-doc-markdown tr:nth-child(even) {
+  background-color: var(--ifm-color-emphasis-000);
+}
+
+/* Admonition / Callout boxes */
+.admonition {
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  margin: 1.5rem 0;
+}
+
+/* Breadcrumbs polish */
+.breadcrumbs {
+  margin-bottom: 1.2rem;
+  font-size: 0.88rem;
+}
+
+/* Footer columns centered */
 .footer__col {
   text-align: center;
 }

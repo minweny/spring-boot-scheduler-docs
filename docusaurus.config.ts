@@ -36,6 +36,7 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/', // Serve docs directly at root URL
+          showLastUpdateTime: false,
         },
         blog: false, // Disable blog if purely docs
         theme: {
@@ -48,6 +49,16 @@ const config: Config = {
   themeConfig: {
     colorMode: {
       respectPrefersColorScheme: true,
+    },
+    tableOfContents: {
+      minHeadingLevel: 2,
+      maxHeadingLevel: 3,
+    },
+    docs: {
+      sidebar: {
+        hideable: true,
+        autoCollapseCategories: false,
+      },
     },
     navbar: {
       title: 'Task Scheduler Tutorial',
