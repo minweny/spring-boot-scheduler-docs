@@ -233,9 +233,51 @@ task-scheduler-api/
 
 ---
 
-## 1.6 Main Application Entry Point
+## 1.6 Application Configuration & Main Entry Point
 
-Spring Boot applications use a single entry point class annotated with `@SpringBootApplication`. 
+### 1. Application Properties (`src/main/resources/application.properties`)
+
+Before running the application, configure key settings such as the server port, in-memory H2 database, H2 web console, Swagger UI path, and Actuator endpoints:
+
+```properties
+# Server Port Configuration
+server.port=8080
+
+# Spring Application Name
+spring.application.name=task-scheduler-api
+
+# H2 Database Configuration
+spring.datasource.url=jdbc:h2:mem:tasksdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+# H2 Web Console (/h2-console)
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+spring.h2.console.settings.web-allow-others=false
+
+# JPA / Hibernate Configuration
+spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# Springdoc OpenAPI & Swagger UI
+springdoc.swagger-ui.path=/swagger-ui.html
+springdoc.api-docs.path=/v3/api-docs
+
+# Actuator Endpoints Configuration
+management.endpoints.web.exposure.include=health,info,metrics
+management.endpoint.health.show-details=always
+
+# Console Logging Pattern with Request ID (MDC)
+logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{requestId}] %-5level %logger{36} - %msg%n
+```
+
+### 2. Main Entry Point (`TaskSchedulerApplication.java`)
+
+Spring Boot applications use a single entry point class annotated with `@SpringBootApplication` and `@EnableScheduling` (which enables background scheduled tasks). 
 
 Open `src/main/java/com/example/scheduler/TaskSchedulerApplication.java`:
 
@@ -244,8 +286,10 @@ package com.example.scheduler;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
+@EnableScheduling
 public class TaskSchedulerApplication {
 
     public static void main(String[] args) {
@@ -262,9 +306,9 @@ public class TaskSchedulerApplication {
 
 ---
 
-## 1.7 Verifying & Running the Application
+## 1.7 Verifying & Accessing Endpoints
 
-Let me verify that the basic application starts successfully!
+Let's verify that the application starts successfully and access the developer endpoints!
 
 ### Running via Terminal
 Open your terminal inside the project root directory and run:
@@ -275,20 +319,27 @@ Open your terminal inside the project root directory and run:
 
 *(On Windows PowerShell, use `.\mvnw.cmd spring-boot:run`)*
 
-### Expected Terminal Output
-You should see output similar to the following in your console:
+### Accessing Default Developer Endpoints
 
-```text
-  .   ____          _            __ _ _
- /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
-( \Custom Spring Boot Startup Banner...)
- 
-2026-07-26 10:00:00.123 [main] INFO  com.example.scheduler.TaskSchedulerApplication - Starting TaskSchedulerApplication v0.0.1-SNAPSHOT...
-2026-07-26 10:00:01.890 [main] INFO  o.s.b.w.embedded.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-07-26 10:00:02.150 [main] INFO  com.example.scheduler.TaskSchedulerApplication - Started TaskSchedulerApplication in 2.345 seconds (process running for 2.8)
-```
+Once the application is running, open your web browser to access the following built-in developer endpoints:
 
-Congratulations! Your Spring Boot Task Scheduler application is created and running on `http://localhost:8080`.
+1. **Swagger UI (Interactive API Docs)**:
+   * **URL**: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+   * **Description**: Explore and test REST APIs interactively in the browser.
+
+2. **H2 Database Web Console**:
+   * **URL**: [http://localhost:8080/h2-console](http://localhost:8080/h2-console)
+   * **JDBC URL**: `jdbc:h2:mem:tasksdb`
+   * **User Name**: `sa` | **Password**: *(leave blank)*
+   * **Description**: Query and inspect the in-memory H2 database tables.
+
+3. **Spring Boot Actuator Health**:
+   * **URL**: [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health)
+   * **Description**: Check application health, status, and component details.
+
+4. **Spring Boot Actuator Metrics**:
+   * **URL**: [http://localhost:8080/actuator/metrics](http://localhost:8080/actuator/metrics)
+   * **Description**: Inspect operational metrics (JVM memory, CPU usage, HTTP request statistics).
 
 ---
 
